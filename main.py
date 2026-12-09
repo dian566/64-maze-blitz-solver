@@ -18,6 +18,8 @@ def solve_one(rows, r, c):
     seen = bytearray(grid.translate(_TAB))
     s = grid.find(83)  # 'S'
     e = grid.find(69)  # 'E'
+    if s == e:
+        return 0
     seen[s] = 1
     q = [s]
     append = q.append
@@ -28,21 +30,31 @@ def solve_one(rows, r, c):
         while head < end:
             u = q[head]
             head += 1
-            if u == e:
-                return d
+            # Check for 'E' when a neighbour is first reached: that is one
+            # layer earlier than waiting to pop it, so the search stops as
+            # soon as the shortest path is found instead of finishing the
+            # layer that holds 'E'.
             v = u - 1
+            if v == e:
+                return d + 1
             if not seen[v]:
                 seen[v] = 1
                 append(v)
             v = u + 1
+            if v == e:
+                return d + 1
             if not seen[v]:
                 seen[v] = 1
                 append(v)
             v = u - w
+            if v == e:
+                return d + 1
             if not seen[v]:
                 seen[v] = 1
                 append(v)
             v = u + w
+            if v == e:
+                return d + 1
             if not seen[v]:
                 seen[v] = 1
                 append(v)
